@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}
+StudyFlow
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div class="hero-content">
+
+        <h1>StudyFlow</h1>
+
+        <p>
+            Organize suas tarefas e mantenha seus estudos sob controle.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('login') }}" class="btn">
+                Entrar
+            </a>
+
+            <a href="{{ url_for('cadastro') }}" class="btn btn-outline">
+                Criar Conta
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

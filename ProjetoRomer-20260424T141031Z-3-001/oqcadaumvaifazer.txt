@@ -1,0 +1,71 @@
+Derickson — Sistema de Usuários / Sessão
+
+Responsável pela autenticação.
+
+Tarefas
+Criar:
+cadastro de usuário
+login
+logout
+Configurar:
+SECRET_KEY
+session
+Fazer:
+verificação de usuário logado
+redirecionamentos
+validação de campos
+Impedir acesso ao CRUD sem login
+Funcionalidades
+Cadastro com SQLite3
+Login consultando banco
+Sessão do usuário
+Logout removendo sessão
+Rotas
+/cadastro
+/login
+/logout
+Arquivos principais
+app.py
+parte de autenticação
+conexão com banco
+
+Athos — Banco de Dados / CRUD
+
+Responsável pelo SQLite3 e CRUD principal.
+
+Tarefas
+Criar:
+conexão SQLite3
+inicialização do banco
+tabelas
+Fazer CRUD completo da entidade principal:
+cadastrar
+listar
+editar
+remover
+Implementar:
+rotas parametrizadas
+string de consulta
+Entidade principal (exemplos)
+
+Escolham UMA:
+
+livros
+tarefas
+cursos
+produtos
+modalidades esportivas
+eventos
+Rotas do CRUD
+
+Exemplo com produtos:
+
+/produtos
+/produto/cadastrar
+/produto/<id>
+/produto/editar/<id>
+/produto/remover/<id>
+Banco
+banco.db
+tabela usuarios
+tabela principal

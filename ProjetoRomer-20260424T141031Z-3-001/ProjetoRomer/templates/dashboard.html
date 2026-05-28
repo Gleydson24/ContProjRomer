@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard - StudyFlow
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="layout">
+
+{% include 'components/sidebar.html' %}
+
+    <main class="content">
+
+        <div class="topbar">
+
+    <div>
+        <h2>Bem-vindo</h2>
+        <p>Organize seus estudos com eficiência.</p>
+    </div>
+
+    <div class="user-box">
+        {{ session['user'] }}
+    </div>
+
+</div>
+
+        <h1>Painel de Estudos</h1>
+
+        <div class="stats">
+
+            <div class="info-card">
+                <h3>Total de tarefas</h3>
+                <p>{{ tarefas|length }}</p>
+            </div>
+
+        </div>
+        <div class="tasks-container">
+
+            {% if tarefas %}
+
+                {% for tarefa in tarefas %}
+
+                    <div class="task-card">
+
+                        <span>{{ tarefa.titulo }}</span>
+
+                        <div class="actions">
+
+                            <a href="{{ url_for('edit', id=tarefa.id) }}" class="edit">
+                                Editar
+                            </a>
+
+                            <a href="{{ url_for('delete', id=tarefa.id) }}" class="delete">
+                                Excluir
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-card">
+                    <h3>Nenhuma tarefa cadastrada.</h3>
+                    <p>Adicione uma nova tarefa para começar.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

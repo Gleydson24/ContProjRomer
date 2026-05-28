@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Adicionar Tarefa
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='add_tarefa.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="layout">
+
+{% include 'components/sidebar.html' %}
+
+    <main class="content">
+
+        <div class="topbar">
+
+    <div>
+        <h2>Bem-vindo</h2>
+        <p>Organize seus estudos com eficiência.</p>
+    </div>
+
+    <div class="user-box">
+        {{ session['user'] }}
+    </div>
+
+</div>
+
+        <div class="form-card">
+
+            <h1>
+                {% if tarefa %}
+                    Editar Tarefa
+                {% else %}
+                    Nova Tarefa
+                {% endif %}
+            </h1>
+
+            <form method="POST">
+
+                <label>Título da tarefa</label>
+
+                <input
+                    type="text"
+                    name="titulo"
+                    placeholder="Digite a tarefa"
+                    value="{{ tarefa.titulo if tarefa else '' }}"
+                    required
+                >
+
+                <button class="btn">
+
+                    {% if tarefa %}
+                        Salvar Alterações
+                    {% else %}
+                        Adicionar Tarefa
+                    {% endif %}
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+{% endblock %}

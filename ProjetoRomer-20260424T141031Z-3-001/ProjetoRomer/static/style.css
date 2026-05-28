@@ -1,0 +1,109 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+}
+
+.btn{
+    display: inline-block;
+    padding: 12px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover{
+    background: #5a67d8;
+}
+
+input{
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.card{
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.center-body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.erro{
+    color: red;
+    margin-bottom: 10px;
+}
+
+.card,
+.form-card,
+.task-card,
+.info-card,
+.empty-card{
+    animation: fadeUp 0.5s ease;
+}
+
+.task-card:hover,
+.info-card:hover,
+.form-card:hover{
+    transform: translateY(-3px);
+    transition: 0.3s;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.btn{
+    transition: 0.3s;
+}
+
+.btn:hover{
+    transform: translateY(-2px);
+}
+
+.sidebar a{
+    transition: 0.3s;
+}
+
+input{
+    transition: 0.3s;
+}
+
+::-webkit-scrollbar{
+    width: 10px;
+}
+
+::-webkit-scrollbar-track{
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb{
+    background: #667eea;
+    border-radius: 10px;
+}
