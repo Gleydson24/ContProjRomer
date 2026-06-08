@@ -18,10 +18,19 @@ def cadastro():
         nome = request.form.get('nome')
         senha = request.form.get('senha')
 
+        if not nome or not senha:
+            return render_template(
+                "cadastro.html",
+                erro="Preencha todos os campos!"
+            )
+
         # evitar usuário duplicado
         for user in usuarios:
             if user['nome'] == nome:
-                return render_template("cadastro.html", erro="Usuário já existe!")
+                return render_template(
+                    "cadastro.html",
+                    erro="Usuário já existe!"
+                )
 
         usuarios.append({
             "nome": nome,
@@ -65,10 +74,24 @@ def dashboard():
 # ADICIONAR TAREFA
 @app.route('/add', methods=['GET', 'POST'])
 def add_tarefa():
-    if request.method == 'POST':
-        titulo = request.form['titulo']
 
-        tarefas.append({"id": len(tarefas), "titulo": titulo})
+    if 'user' not in session:
+        return redirect(url_for('login'))
+
+    if request.method == 'POST':
+        titulo = request.form.get('titulo')
+
+        if not titulo:
+            return render_template(
+                "add_tarefa.html",
+                erro="Preencha o título da tarefa!"
+            )
+
+        tarefas.append({
+            "id": len(tarefas),
+            "titulo": titulo
+        })
+
         return redirect(url_for('dashboard'))
 
     return render_template("add_tarefa.html")
@@ -76,13 +99,22 @@ def add_tarefa():
 # REMOVER
 @app.route('/delete/<int:id>')
 def delete(id):
+
+    if 'user' not in session:
+        return redirect(url_for('login'))
+
     global tarefas
     tarefas = [t for t in tarefas if t['id'] != id]
+
     return redirect(url_for('dashboard'))
 
 # EDITAR
 @app.route('/edit/<int:id>', methods=['GET', 'POST'])
 def edit(id):
+
+    if 'user' not in session:
+        return redirect(url_for('login'))
+
     tarefa = next((t for t in tarefas if t['id'] == id), None)
 
     if request.method == 'POST':
@@ -91,4 +123,4 @@ def edit(id):
 
     return render_template("add_tarefa.html", tarefa=tarefa)
 
-app.run(debug=True)
+app.run()
